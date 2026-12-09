@@ -7,83 +7,178 @@
   <meta name="description" content="Personally ridden motorcycle routes across the European Alps with 5-day GPX files, tested campsites, fuel stops, cafés, viewpoints, and PDF roadbook guides." />
   <style>
     :root {
-      --bg: #0f1419;
-      --card: #182028;
-      --border: #273340;
-      --text: #eef2f6;
-      --muted: #9fb0c3;
-      --accent: #f59e0b;
-      --accent-hover: #fbbf24;
-      --teal: #14b8a6;
+      --card: rgba(255, 255, 255, 0.86);
+      --border: rgba(226, 232, 240, 0.9);
+      --text: #0f172a;
+      --muted: #334155;
+      --accent: #d97706;
+      --accent-hover: #b45309;
+      --teal: #0f766e;
+      --teal-soft: rgba(236, 253, 245, 0.9);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.65;
+      min-height: 100vh;
+      position: relative;
     }
-    .wrap { max-width: 920px; margin: 0 auto; padding: 0 20px; }
+
+    /* PEVNE CELOSTRANKOVE POZADI SE SERPENTINAMI (FUNKCNI NA PC I MOBILU) */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(244, 247, 249, 0.18) 0%, rgba(244, 247, 249, 0.32) 100%),
+        url('images/bg.jpg') center center / cover no-repeat;
+      z-index: -1;
+    }
+
+    .wrap { max-width: 940px; margin: 0 auto; padding: 0 20px; }
+
+    /* SVETLA PRUSVITNA HLAVICKA */
     header {
       border-bottom: 1px solid var(--border);
-      padding: 18px 0;
+      padding: 14px 0;
       position: sticky; top: 0;
-      background: rgba(15, 20, 25, 0.94);
-      backdrop-filter: blur(8px);
-      z-index: 10;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      z-index: 20;
     }
     .nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-    .brand { font-weight: 800; font-size: 1.15rem; letter-spacing: 0.4px; color: var(--text); text-decoration: none; }
-    .brand span { color: var(--accent); }
+    .brand { font-weight: 800; font-size: 1.2rem; letter-spacing: 0.3px; color: var(--text); text-decoration: none; }
+    .brand span { color: var(--teal); }
     .lang-switch { display: flex; gap: 6px; }
     .lang-btn {
-      background: transparent; color: var(--muted); border: 1px solid var(--border);
+      background: rgba(255,255,255,0.9); color: var(--muted); border: 1px solid var(--border);
       padding: 6px 12px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.85rem;
     }
-    .lang-btn.active { background: var(--accent); color: #111; border-color: var(--accent); }
-    .hero { padding: 64px 0 44px; text-align: center; }
-    .badge {
-      display: inline-block; background: rgba(20, 184, 166, 0.14); color: var(--teal);
-      border: 1px solid rgba(20, 184, 166, 0.35); padding: 6px 14px; border-radius: 999px;
-      font-size: 0.85rem; font-weight: 600; margin-bottom: 18px;
+    .lang-btn.active { background: var(--teal); color: #fff; border-color: var(--teal); }
+
+    /* UVODNI HERO KARTA NAD SERPENTINAMI */
+    .hero-wrap { padding: 48px 0 18px; }
+    .hero-card {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-radius: 20px;
+      padding: 46px 32px;
+      text-align: center;
+      box-shadow: 0 12px 36px rgba(15, 23, 42, 0.14);
     }
-    h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.15; margin-bottom: 18px; }
-    .lead { color: var(--muted); font-size: 1.1rem; max-width: 660px; margin: 0 auto 28px; }
+    .badge {
+      display: inline-block; background: var(--teal-soft); color: var(--teal);
+      border: 1px solid rgba(15, 118, 110, 0.25);
+      padding: 6px 15px; border-radius: 999px;
+      font-size: 0.85rem; font-weight: 700; margin-bottom: 16px;
+    }
+    h1 {
+      font-size: clamp(1.9rem, 4.8vw, 3rem); line-height: 1.15; margin-bottom: 16px;
+      color: var(--text);
+    }
+    .lead {
+      color: var(--muted); font-size: 1.08rem; max-width: 670px; margin: 0 auto 26px;
+    }
     .cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
     .btn {
       display: inline-block; padding: 14px 24px; border-radius: 10px; font-weight: 700;
       text-decoration: none; transition: 0.15s ease;
     }
-    .btn-primary { background: var(--accent); color: #111; }
+    .btn-primary { background: var(--accent); color: #ffffff; box-shadow: 0 4px 14px rgba(217,119,6,0.3); }
     .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
-    .btn-secondary { background: var(--card); color: var(--text); border: 1px solid var(--border); }
-    .btn-secondary:hover { border-color: var(--accent); }
-    section { padding: 28px 0; }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.95); color: var(--text);
+      border: 1px solid #cbd5e1;
+    }
+    .btn-secondary:hover { border-color: var(--teal); transform: translateY(-1px); }
+
+    /* SVETLE KARTY S EFEKTEM MLECNEHO SKLA */
+    section { padding: 14px 0 10px; }
     .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
-      padding: 28px; margin-bottom: 22px;
+      background: var(--card);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-radius: 18px;
+      padding: 30px;
+      margin-bottom: 26px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
     }
     .stats {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
       gap: 12px; margin: 20px 0;
     }
     .stat {
-      background: rgba(255,255,255,0.03); border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.85); border: 1px solid var(--border);
       border-radius: 12px; padding: 14px; text-align: center;
     }
-    .stat strong { display: block; font-size: 1.35rem; color: var(--accent); }
+    .stat strong { display: block; font-size: 1.4rem; color: var(--teal); }
     .stat span { font-size: 0.85rem; color: var(--muted); }
-    h2 { font-size: 1.55rem; margin-bottom: 12px; }
-    h3 { font-size: 1.05rem; margin: 18px 0 8px; color: var(--accent); }
+    h2 { font-size: 1.55rem; margin-bottom: 10px; color: var(--text); }
+    h3 { font-size: 1.05rem; margin: 20px 0 8px; color: var(--teal); }
     ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 10px; }
-    li { background: rgba(255,255,255,0.025); padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border); }
-    .route-line { color: var(--muted); font-size: 0.95rem; margin: 10px 0 16px; }
-    .trust { border-left: 4px solid var(--teal); padding-left: 16px; color: var(--muted); margin: 16px 0; }
-    footer {
-      border-top: 1px solid var(--border); padding: 28px 0 40px; text-align: center;
-      color: var(--muted); font-size: 0.9rem; margin-top: 24px;
+    li {
+      background: rgba(255, 255, 255, 0.85); padding: 10px 13px; border-radius: 8px;
+      border: 1px solid var(--border); color: var(--text); font-weight: 500;
     }
-    footer a { color: var(--accent); text-decoration: none; }
+    .route-line { color: var(--muted); font-size: 0.98rem; margin: 8px 0 14px; }
+
+    /* GALERIE Z CEST */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .photo-card {
+      background: rgba(255, 255, 255, 0.95); border: 1px solid var(--border); border-radius: 12px;
+      overflow: hidden; cursor: pointer; transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .photo-card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(15,23,42,0.16); }
+    .photo-card img { width: 100%; height: 220px; object-fit: cover; display: block; }
+    .photo-cap { padding: 11px 14px; font-size: 0.9rem; color: var(--muted); font-weight: 500; }
+
+    /* O MNE + FOTKA RENEHO */
+    .about-grid {
+      display: grid; grid-template-columns: 270px 1fr; gap: 24px; align-items: center; margin-top: 12px;
+    }
+    .about-photo {
+      width: 100%; height: 225px; object-fit: cover; border-radius: 12px;
+      border: 1px solid var(--border); cursor: pointer;
+    }
+    .trust {
+      background: var(--teal-soft); border-left: 4px solid var(--teal);
+      padding: 16px 18px; border-radius: 0 10px 10px 0; color: #1e293b;
+    }
+    @media (max-width: 700px) {
+      .about-grid { grid-template-columns: 1fr; }
+      .hero-card { padding: 32px 20px; }
+      .card { padding: 22px; }
+    }
+
+    /* LIGHTBOX PO KLIKNUTI NA FOTKU */
+    .lightbox {
+      display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.88);
+      z-index: 100; justify-content: center; align-items: center; padding: 20px; cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 95%; max-height: 92vh; border-radius: 10px; box-shadow: 0 10px 40px rgba(0,0,0,0.5); }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 24px 0 32px; text-align: center;
+      color: var(--muted); font-size: 0.92rem; margin-top: 24px;
+    }
+    footer a { color: var(--teal); font-weight: 600; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
     [data-lang="cz"] { display: none; }
     body.cz [data-lang="en"] { display: none; }
     body.cz [data-lang="cz"] { display: block; }
@@ -103,34 +198,35 @@
   </header>
 
   <main class="wrap">
-    <section class="hero">
-      <div class="badge">
-        <span data-lang="en">Ridden personally before listed • Based in Czechia</span>
-        <span data-lang="cz">Osobně projeté před zveřejněním • Z Česka do Alp</span>
+    <div class="hero-wrap">
+      <div class="hero-card">
+        <div class="badge">
+          <span data-lang="en">Ridden personally before listed • Based in Czechia</span>
+          <span data-lang="cz">Osobně projeté před zveřejněním • Z Česka do Alp</span>
+        </div>
+
+        <h1 data-lang="en">Tested Alps Motorcycle Routes &amp; GPX Packs</h1>
+        <h1 data-lang="cz">Otestované moto trasy v Alpách &amp; GPX balíčky</h1>
+
+        <p class="lead" data-lang="en">
+          Skip weeks of winter desktop map-clicking. Every route, pass, campsite, and fuel stop in MotoRoadbook has been ridden personally on my own motorcycle—never AI-generated guesswork.
+        </p>
+        <p class="lead" data-lang="cz">
+          Ušetři si desítky hodin zimního klikání do map. Každou trasu, průsmyk, kemp i tankování v MotoRoadbooku jsem sám projel na vlastní motorce — žádné teoretické čáry od stolu.
+        </p>
+
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://www.etsy.com/shop/MotoRoadbook" target="_blank" rel="noopener">
+            <span data-lang="en">Browse Routes on Etsy →</span>
+            <span data-lang="cz">Zobrazit trasy na Etsy →</span>
+          </a>
+          <a class="btn btn-secondary" href="https://www.facebook.com/motoroadbook.2026" target="_blank" rel="noopener">
+            <span data-lang="en">Follow on Facebook</span>
+            <span data-lang="cz">Sledovat na Facebooku</span>
+          </a>
+        </div>
       </div>
-
-      <h1 data-lang="en">Tested Alps Motorcycle Routes &amp; GPX Packs</h1>
-      <h1 data-lang="cz">Otestované moto trasy v Alpách &amp; GPX balíčky</h1>
-
-      <p class="lead" data-lang="en">
-        Skip weeks of winter desktop map-clicking. Every route, pass, campsite, and fuel stop in MotoRoadbook has been ridden personally on my own motorcycle—never AI-generated guesswork.
-      </p>
-      <p class="lead" data-lang="cz">
-        Ušetři si desítky hodin zimního klikání do map. Každou trasu, průsmyk, kemp i tankování v MotoRoadbooku jsem sám projel na vlastní motorce — žádné teoretické čáry od stolu.
-      </p>
-
-      <div class="cta-row">
-        <a class="btn btn-primary" href="https://www.etsy.com/shop/MotoRoadbook" target="_blank" rel="noopener">
-          <span data-lang="en">Browse Routes on Etsy →</span>
-          <span data-lang="cz">Zobrazit trasy na Etsy →</span>
-        </a>
-        <!-- POZNAMKA PRO RENEHO: nahrad odkaz nize presnou URL tveho FB profilu MotoRoadbook -->
-        <a class="btn btn-secondary" href="https://www.facebook.com/MotoRoadbook.2026/" target="_blank" rel="noopener">
-          <span data-lang="en">Follow on Facebook</span>
-          <span data-lang="cz">Sledovat na Facebooku</span>
-        </a>
-      </div>
-    </section>
+    </div>
 
     <section>
       <div class="card">
@@ -184,22 +280,70 @@
         </div>
       </div>
 
+      <!-- GALERIE Z REALNYCH CEST -->
+      <div class="card">
+        <h2 data-lang="en">From the Road (Real Trips, Zero Stock Photos)</h2>
+        <h2 data-lang="cz">Z reálných cest (žádné fotky z fotobanky)</h2>
+        <p class="route-line" data-lang="en">Click any photo to view full size.</p>
+        <p class="route-line" data-lang="cz">Kliknutím na fotku ji zobrazíš na celou obrazovku.</p>
+
+        <div class="gallery-grid">
+          <div class="photo-card" onclick="openLightbox('images/hero.jpg')">
+            <img src="images/hero.jpg" alt="Motorcycle in front of Alpine peaks and waterfalls" />
+            <div class="photo-cap">
+              <span data-lang="en">Alpine passes &amp; scenic tarmac</span>
+              <span data-lang="cz">Alpské průsmyky a poctivý asfalt</span>
+            </div>
+          </div>
+
+          <div class="photo-card" onclick="openLightbox('images/camp.jpg')">
+            <img src="images/camp.jpg" alt="Loaded touring motorcycle at an Alpine campsite at sunset" />
+            <div class="photo-cap">
+              <span data-lang="en">Real tested campsites &amp; sunset views</span>
+              <span data-lang="cz">Ověřené kempy a výhledy na hory</span>
+            </div>
+          </div>
+
+          <div class="photo-card" onclick="openLightbox('images/snow.jpg')">
+            <img src="images/snow.jpg" alt="Motorcycle parked next to snow on a high Alpine pass" />
+            <div class="photo-cap">
+              <span data-lang="en">High-pass reality—ridden in real conditions</span>
+              <span data-lang="cz">Vysokohorská realita — projeté za reálných podmínek</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- O MNE S FOTKOU RENEHO -->
       <div class="card">
         <h2 data-lang="en">Why MotoRoadbook?</h2>
         <h2 data-lang="cz">Proč MotoRoadbook?</h2>
-        <div class="trust" data-lang="en">
-          I'm René, a motorcyclist from Czechia. Planning multi-day Alpine loops takes dozens of hours—so I decided to share only routes I have actually ridden myself. Not sure if a route fits your bike or GPS unit (Garmin, Kurviger, Calimoto)? Message me directly on Etsy before buying—I answer every rider myself.
-        </div>
-        <div class="trust" data-lang="cz">
-          Jsem René, motorkář z Česka. Plánování vícedenních alpských výletů zabere spoustu hodin — proto sdílím jen trasy, které jsem opravdu sám projel. Nejsi si jistý, jestli trasa sedne tvojí motorce nebo navigaci (Garmin, Kurviger, Calimoto)? Napiš mi před nákupem zprávu na Etsy — odpovídám osobně každému jezdci.
+        <div class="about-grid">
+          <img class="about-photo" src="images/rider.jpg" alt="René on his motorcycle in the Alps" onclick="openLightbox('images/rider.jpg')" />
+          <div>
+            <div class="trust" data-lang="en">
+              I'm René, a motorcyclist from Czechia. Planning multi-day Alpine loops takes dozens of hours—so I decided to share only routes I have actually ridden myself. Not sure if a route fits your bike or GPS unit (Garmin, Kurviger, Calimoto)? Message me directly on Etsy or Facebook before buying—I answer every rider myself.
+            </div>
+            <div class="trust" data-lang="cz">
+              Jsem René, motorkář z Česka. Plánování vícedenních alpských výletů zabere spoustu hodin — proto sdílím jen trasy, které jsem opravdu sám projel. Nejsi si jistý, jestli trasa sedne tvojí motorce nebo navigaci (Garmin, Kurviger, Calimoto)? Napiš mi před nákupem zprávu na Etsy nebo Facebooku — odpovídám osobně každému jezdci.
+            </div>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="Full size view" />
+  </div>
+
   <footer>
     <div class="wrap">
-      <p>© 2026 MotoRoadbook • René (Czechia) • <a href="https://www.etsy.com/shop/MotoRoadbook" target="_blank" rel="noopener">Etsy Shop</a></p>
+      <p>
+        © 2026 MotoRoadbook • René (Czechia) •
+        <a href="https://www.etsy.com/shop/MotoRoadbook" target="_blank" rel="noopener">Etsy Shop</a> •
+        <a href="https://www.facebook.com/motoroadbook.2026" target="_blank" rel="noopener">Facebook</a>
+      </p>
     </div>
   </footer>
 
@@ -210,6 +354,16 @@
       document.getElementById('btn-cz').classList.toggle('active', lang === 'cz');
       document.documentElement.lang = lang === 'cz' ? 'cs' : 'en';
     }
+    function openLightbox(src) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox').classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closeLightbox();
+    });
   </script>
 </body>
 </html>
