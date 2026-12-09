@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MotoRoadbook — Rider-Tested Alps Motorcycle Routes & GPX</title>
+  <meta name="description" content="Personally ridden motorcycle routes across the European Alps with 5-day GPX files, tested campsites, fuel stops, cafés, viewpoints, and PDF roadbook guides." />
+  <style>
+    :root {
+      --bg: #0f1419;
+      --card: #182028;
+      --border: #273340;
+      --text: #eef2f6;
+      --muted: #9fb0c3;
+      --accent: #f59e0b;
+      --accent-hover: #fbbf24;
+      --teal: #14b8a6;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 0 20px; }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 18px 0;
+      position: sticky; top: 0;
+      background: rgba(15, 20, 25, 0.94);
+      backdrop-filter: blur(8px);
+      z-index: 10;
+    }
+    .nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .brand { font-weight: 800; font-size: 1.15rem; letter-spacing: 0.4px; color: var(--text); text-decoration: none; }
+    .brand span { color: var(--accent); }
+    .lang-switch { display: flex; gap: 6px; }
+    .lang-btn {
+      background: transparent; color: var(--muted); border: 1px solid var(--border);
+      padding: 6px 12px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.85rem;
+    }
+    .lang-btn.active { background: var(--accent); color: #111; border-color: var(--accent); }
+    .hero { padding: 64px 0 44px; text-align: center; }
+    .badge {
+      display: inline-block; background: rgba(20, 184, 166, 0.14); color: var(--teal);
+      border: 1px solid rgba(20, 184, 166, 0.35); padding: 6px 14px; border-radius: 999px;
+      font-size: 0.85rem; font-weight: 600; margin-bottom: 18px;
+    }
+    h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.15; margin-bottom: 18px; }
+    .lead { color: var(--muted); font-size: 1.1rem; max-width: 660px; margin: 0 auto 28px; }
+    .cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    .btn {
+      display: inline-block; padding: 14px 24px; border-radius: 10px; font-weight: 700;
+      text-decoration: none; transition: 0.15s ease;
+    }
+    .btn-primary { background: var(--accent); color: #111; }
+    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+    .btn-secondary { background: var(--card); color: var(--text); border: 1px solid var(--border); }
+    .btn-secondary:hover { border-color: var(--accent); }
+    section { padding: 28px 0; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 28px; margin-bottom: 22px;
+    }
+    .stats {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px; margin: 20px 0;
+    }
+    .stat {
+      background: rgba(255,255,255,0.03); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px; text-align: center;
+    }
+    .stat strong { display: block; font-size: 1.35rem; color: var(--accent); }
+    .stat span { font-size: 0.85rem; color: var(--muted); }
+    h2 { font-size: 1.55rem; margin-bottom: 12px; }
+    h3 { font-size: 1.05rem; margin: 18px 0 8px; color: var(--accent); }
+    ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 10px; }
+    li { background: rgba(255,255,255,0.025); padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border); }
+    .route-line { color: var(--muted); font-size: 0.95rem; margin: 10px 0 16px; }
+    .trust { border-left: 4px solid var(--teal); padding-left: 16px; color: var(--muted); margin: 16px 0; }
+    footer {
+      border-top: 1px solid var(--border); padding: 28px 0 40px; text-align: center;
+      color: var(--muted); font-size: 0.9rem; margin-top: 24px;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+    [data-lang="cz"] { display: none; }
+    body.cz [data-lang="en"] { display: none; }
+    body.cz [data-lang="cz"] { display: block; }
+    body.cz span[data-lang="cz"], body.cz a[data-lang="cz"] { display: inline-block; }
+    span[data-lang="en"], a[data-lang="en"] { display: inline-block; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#">Moto<span>Roadbook</span></a>
+      <div class="lang-switch">
+        <button class="lang-btn active" id="btn-en" onclick="setLang('en')">EN</button>
+        <button class="lang-btn" id="btn-cz" onclick="setLang('cz')">CZ</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="badge">
+        <span data-lang="en">Ridden personally before listed • Based in Czechia</span>
+        <span data-lang="cz">Osobně projeté před zveřejněním • Z Česka do Alp</span>
+      </div>
+
+      <h1 data-lang="en">Tested Alps Motorcycle Routes &amp; GPX Packs</h1>
+      <h1 data-lang="cz">Otestované moto trasy v Alpách &amp; GPX balíčky</h1>
+
+      <p class="lead" data-lang="en">
+        Skip weeks of winter desktop map-clicking. Every route, pass, campsite, and fuel stop in MotoRoadbook has been ridden personally on my own motorcycle—never AI-generated guesswork.
+      </p>
+      <p class="lead" data-lang="cz">
+        Ušetři si desítky hodin zimního klikání do map. Každou trasu, průsmyk, kemp i tankování v MotoRoadbooku jsem sám projel na vlastní motorce — žádné teoretické čáry od stolu.
+      </p>
+
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://www.etsy.com/shop/MotoRoadbook" target="_blank" rel="noopener">
+          <span data-lang="en">Browse Routes on Etsy →</span>
+          <span data-lang="cz">Zobrazit trasy na Etsy →</span>
+        </a>
+        <!-- POZNAMKA PRO RENEHO: nahrad odkaz nize presnou URL tveho FB profilu MotoRoadbook -->
+        <a class="btn btn-secondary" href="https://www.facebook.com/MotoRoadbook.2026/" target="_blank" rel="noopener">
+          <span data-lang="en">Follow on Facebook</span>
+          <span data-lang="cz">Sledovat na Facebooku</span>
+        </a>
+      </div>
+    </section>
+
+    <section>
+      <div class="card">
+        <h2 data-lang="en">Featured Route: 5-Day Slovenian Alps &amp; Back</h2>
+        <h2 data-lang="cz">Hlavní trasa: Pětidenní výlet do slovinských Alp a zpět</h2>
+
+        <p class="route-line" data-lang="en">
+          Šumava → Salzburg → Slovenia (Julian Alps) → Styria → Waldviertel<br/>
+          <strong>Highlights:</strong> Vršič Pass, Obertauern, Katschberg, Sölkpass, Lake Bohinj, Hallstatt, Logar Valley &amp; turquoise Soča River.
+        </p>
+        <p class="route-line" data-lang="cz">
+          Šumava → Salcbursko → Slovinsko (Julské Alpy) → Štýrsko → Waldviertel<br/>
+          <strong>Na trase:</strong> Vršič, Obertauern, Katschberg, Sölkpass, Bohinjské jezero, Hallstatt, Logarská dolina i tyrkysová řeka Soča.
+        </p>
+
+        <div class="stats">
+          <div class="stat"><strong>1 413 km</strong><span data-lang="en">Total distance</span><span data-lang="cz">Celková délka</span></div>
+          <div class="stat"><strong>5</strong><span data-lang="en">Riding days</span><span data-lang="cz">Jezdeckých dní</span></div>
+          <div class="stat"><strong>3</strong><span data-lang="en">Countries (CZ/AT/SI)</span><span data-lang="cz">Země (CZ/AT/SI)</span></div>
+        </div>
+
+        <h3 data-lang="en">What's included in the download</h3>
+        <h3 data-lang="cz">Co je součástí balíčku</h3>
+        <ul data-lang="en">
+          <li>✓ GPX files for all 5 days</li>
+          <li>✓ Tested campsites</li>
+          <li>✓ Fuel stops along the route</li>
+          <li>✓ Restaurants &amp; cafés</li>
+          <li>✓ Viewpoints &amp; points of interest</li>
+          <li>✓ Detailed PDF guide</li>
+        </ul>
+        <ul data-lang="cz">
+          <li>✓ GPX soubory pro všech 5 dní</li>
+          <li>✓ Ověřené kempy po cestě</li>
+          <li>✓ Tankování na trase</li>
+          <li>✓ Restaurace a kavárny</li>
+          <li>✓ Vyhlídky a zajímavá místa</li>
+          <li>✓ Přehledný PDF průvodce</li>
+        </ul>
+
+        <h3 data-lang="en">Best suited for</h3>
+        <h3 data-lang="cz">Pro jaké motorky je trasa vhodná</h3>
+        <p class="route-line" data-lang="en">Touring enduros • Adventure motorcycles • Sport-touring motorcycles</p>
+        <p class="route-line" data-lang="cz">Cestovní endura • Adventure motocykly • Sportovně cestovní motocykly</p>
+
+        <div class="cta-row" style="justify-content:flex-start; margin-top:18px;">
+          <a class="btn btn-primary" href="https://www.etsy.com/shop/MotoRoadbook" target="_blank" rel="noopener">
+            <span data-lang="en">Get the 5-Day Slovenia Pack on Etsy →</span>
+            <span data-lang="cz">Koupit 5denní trasu na Etsy →</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 data-lang="en">Why MotoRoadbook?</h2>
+        <h2 data-lang="cz">Proč MotoRoadbook?</h2>
+        <div class="trust" data-lang="en">
+          I'm René, a motorcyclist from Czechia. Planning multi-day Alpine loops takes dozens of hours—so I decided to share only routes I have actually ridden myself. Not sure if a route fits your bike or GPS unit (Garmin, Kurviger, Calimoto)? Message me directly on Etsy before buying—I answer every rider myself.
+        </div>
+        <div class="trust" data-lang="cz">
+          Jsem René, motorkář z Česka. Plánování vícedenních alpských výletů zabere spoustu hodin — proto sdílím jen trasy, které jsem opravdu sám projel. Nejsi si jistý, jestli trasa sedne tvojí motorce nebo navigaci (Garmin, Kurviger, Calimoto)? Napiš mi před nákupem zprávu na Etsy — odpovídám osobně každému jezdci.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>© 2026 MotoRoadbook • René (Czechia) • <a href="https://www.etsy.com/shop/MotoRoadbook" target="_blank" rel="noopener">Etsy Shop</a></p>
+    </div>
+  </footer>
+
+  <script>
+    function setLang(lang) {
+      document.body.classList.toggle('cz', lang === 'cz');
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      document.getElementById('btn-cz').classList.toggle('active', lang === 'cz');
+      document.documentElement.lang = lang === 'cz' ? 'cs' : 'en';
+    }
+  </script>
+</body>
+</html>
