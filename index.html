@@ -48,21 +48,6 @@
         "@type": "Person",
         "name": "René"
       }
-    },
-    {
-      "@type": "Product",
-      "name": "5-Day Slovenian Alps Motorcycle Route & GPX Pack",
-      "description": "Personally tested 1,407 km 5-day motorcycle loop across Czechia, Austria, and Slovenia with GPX files, campsites, fuel stops, viewpoints, and PDF guide.",
-      "image": "https://motoroadbook.eu/images/hero.jpg",
-      "brand": {
-        "@type": "Brand",
-        "name": "MotoRoadbook"
-      },
-      "offers": {
-        "@type": "Offer",
-        "url": "https://www.etsy.com/shop/MotoRoadbook",
-        "availability": "https://schema.org/InStock"
-      }
     }
   ]
 }
@@ -115,19 +100,24 @@
   }
 
   /* Language switching */
-  [data-lang="cz"] { display: none; }
-  body.cz [data-lang="en"] { display: none; }
+  body:not(.cz) [data-lang="cz"],
+  body.cz [data-lang="en"],
+  body.cz a[data-lang="en"],
+  body.cz a.btn[data-lang="en"],
+  body.cz a.text-link[data-lang="en"],
+  body.cz span[data-lang="en"],
+  body.cz strong[data-lang="en"] { display: none; }
   body.cz [data-lang="cz"] { display: block; }
   body.cz span[data-lang="cz"],
   body.cz a[data-lang="cz"],
   body.cz strong[data-lang="cz"] { display: inline; }
   body.cz a.btn[data-lang="cz"],
   body.cz a.text-link[data-lang="cz"] { display: inline-flex; }
-  span[data-lang="en"],
-  a[data-lang="en"],
-  strong[data-lang="en"] { display: inline; }
-  a.btn[data-lang="en"],
-  a.text-link[data-lang="en"] { display: inline-flex; }
+  body:not(.cz) span[data-lang="en"],
+  body:not(.cz) a[data-lang="en"],
+  body:not(.cz) strong[data-lang="en"] { display: inline; }
+  body:not(.cz) a.btn[data-lang="en"],
+  body:not(.cz) a.text-link[data-lang="en"] { display: inline-flex; }
 
   :focus-visible {
     outline: 2px solid var(--accent);
@@ -381,8 +371,76 @@
   .hero-content {
     position: relative;
     z-index: 2;
-    padding-bottom: 44px;
+    padding-bottom: 52px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 48px;
+    align-items: center;
   }
+  .hero-rider {
+    background: rgba(14, 20, 22, 0.72);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .hero-rider-photo {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    border: none;
+    padding: 0;
+    background: #142225;
+    cursor: zoom-in;
+    overflow: hidden;
+  }
+  .hero-rider-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 42%;
+    transition: transform 320ms var(--ease-out);
+  }
+  .hero-rider-photo:hover img { transform: scale(1.03); }
+  .hero-rider-body {
+    padding: 22px 24px 24px;
+  }
+  .hero-rider-greeting {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 8px;
+  }
+  .hero-rider-body p {
+    font-size: 0.92rem;
+    line-height: 1.62;
+    color: rgba(244, 246, 245, 0.88);
+    margin-bottom: 12px;
+  }
+  .hero-rider-body p:last-of-type { margin-bottom: 0; }
+  .hero-rider-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: rgba(255, 255, 255, 0.72);
+  }
+  .hero-rider-meta a {
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--teal-light);
+    text-decoration: none;
+  }
+  .hero-rider-meta a:hover { text-decoration: underline; }
   .hero-kicker {
     font-size: 0.9rem;
     color: rgba(255, 255, 255, 0.85);
@@ -415,7 +473,7 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 24px;
-    margin-bottom: 56px;
+    margin-bottom: 16px;
   }
   .hero-stats {
     display: grid;
@@ -1050,11 +1108,14 @@
 
   /* Responsive */
   @media (max-width: 980px) {
+    .hero-content,
     .route-layout,
     .about-grid,
     .blog-feature {
       grid-template-columns: 1fr;
     }
+    .hero-content { gap: 36px; }
+    .hero-rider { max-width: 560px; }
     .pack-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -1128,9 +1189,7 @@
     <div class="nav-inner">
       <a class="brand" href="#top"><img class="brand-logo" src="images/logo.jpg" alt="" aria-hidden="true" referrerpolicy="no-referrer">Moto<span>Roadbook</span></a>
       <nav class="nav-links" aria-label="Main navigation">
-        <a href="#route"><span data-lang="en">Route</span><span data-lang="cz">Trasa</span></a>
         <a href="#gallery"><span data-lang="en">Gallery</span><span data-lang="cz">Galerie</span></a>
-        <a href="#about"><span data-lang="en">About</span><span data-lang="cz">O mně</span></a>
         <a href="#blog">Blog</a>
       </nav>
       <div class="nav-actions">
@@ -1154,9 +1213,7 @@
   </header>
 
   <nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation">
-    <a href="#route"><span data-lang="en">5-Day Route</span><span data-lang="cz">5denní trasa</span></a>
     <a href="#gallery"><span data-lang="en">Alpine Gallery</span><span data-lang="cz">Galerie z Alp</span></a>
-    <a href="#about"><span data-lang="en">Why MotoRoadbook</span><span data-lang="cz">O projektu</span></a>
     <a href="#blog">Blog</a>
     <a class="btn btn-primary" href="https://www.etsy.com/shop/MotoRoadbook" target="_blank" rel="noopener noreferrer">
       <span data-lang="en">Browse Routes on Etsy →</span><span data-lang="cz">Zobrazit trasy na Etsy →</span>
@@ -1169,225 +1226,45 @@
       <img class="hero-bg" src="images/pozadi.jpg" alt="High Alpine valley switchbacks surrounded by snow-dusted peaks" referrerpolicy="no-referrer">
       <div class="hero-scrim" aria-hidden="true"></div>
       <div class="wrap hero-content">
-        <p class="hero-kicker">
-          <span data-lang="en">Ridden personally before listed</span>
-          <span data-lang="cz">Osobně projeté před zveřejněním</span>
-          <span class="sep" aria-hidden="true">·</span>
-          <span data-lang="en">Based in Czechia</span>
-          <span data-lang="cz">Z Česka do Alp</span>
-        </p>
-        <h1 data-lang="en">Tested Alps Motorcycle Routes &amp; GPX Packs</h1>
-        <h1 data-lang="cz">Otestované moto trasy v Alpách &amp; GPX balíčky</h1>
-        <p class="hero-lead" data-lang="en">Skip weeks of winter desktop map-clicking. Every route, pass, campsite, and fuel stop in MotoRoadbook has been ridden personally on my own motorcycle — never guesswork from a screen.</p>
-        <p class="hero-lead" data-lang="cz">Ušetři si desítky hodin zimního klikání do map. Každou trasu, průsmyk, kemp i tankování v MotoRoadbooku jsem sám projel na vlastní motorce — žádné teoretické čáry od stolu.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="https://www.etsy.com/shop/MotoRoadbook" target="_blank" rel="noopener noreferrer">
-            <span data-lang="en">Browse Routes on Etsy →</span>
-            <span data-lang="cz">Zobrazit trasy na Etsy →</span>
-          </a>
-          <a class="text-link text-link-light" href="#route">
-            <span data-lang="en">Explore the 5-day loop ↓</span>
-            <span data-lang="cz">Prohlédnout 5denní trasu ↓</span>
-          </a>
-        </div>
-        <div class="hero-stats">
-          <div class="hero-stat">
-            <strong>1 407 km</strong>
-            <span data-lang="en">Total loop distance</span>
-            <span data-lang="cz">Celková délka okruhu</span>
-          </div>
-          <div class="hero-stat">
-            <strong>5 days</strong>
-            <span data-lang="en">Realistic stages</span>
-            <span data-lang="cz">Rozumných denních etap</span>
-          </div>
-          <div class="hero-stat">
-            <strong>CZ / AT / SI</strong>
-            <span data-lang="en">Three countries</span>
-            <span data-lang="cz">Tři země na trase</span>
+        <div>
+          <p class="hero-kicker">
+            <span data-lang="en">Ridden personally before listed</span>
+            <span data-lang="cz">Osobně projeté před zveřejněním</span>
+            <span class="sep" aria-hidden="true">·</span>
+            <span data-lang="en">Based in Czechia</span>
+            <span data-lang="cz">Z Česka do Alp</span>
+          </p>
+          <h1 data-lang="en">Tested Alps Motorcycle Routes &amp; GPX Packs</h1>
+          <h1 data-lang="cz">Otestované moto trasy v Alpách &amp; GPX balíčky</h1>
+          <p class="hero-lead" data-lang="en">Skip weeks of winter desktop map-clicking. Every route, pass, campsite, and fuel stop in MotoRoadbook has been ridden personally on my own motorcycle — never guesswork from a screen.</p>
+          <p class="hero-lead" data-lang="cz">Ušetři si desítky hodin zimního klikání do map. Každou trasu, průsmyk, kemp i tankování v MotoRoadbooku jsem sám projel na vlastní motorce — žádné teoretické čáry od stolu.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://www.etsy.com/shop/MotoRoadbook" target="_blank" rel="noopener noreferrer">
+              <span data-lang="en">Browse Routes on Etsy →</span>
+              <span data-lang="cz">Zobrazit trasy na Etsy →</span>
+            </a>
+            <a class="text-link text-link-light" href="#gallery">
+              <span data-lang="en">Explore the gallery ↓</span>
+              <span data-lang="cz">Prohlédnout galerii ↓</span>
+            </a>
           </div>
         </div>
+
+        <aside class="hero-rider" aria-label="About René">
+          <button type="button" class="hero-rider-photo" data-index="7" aria-label="View full size photo of René in the Alps">
+            <img src="images/rider.jpg" alt="René sitting on his motorcycle with snow-capped Alpine peaks behind him" referrerpolicy="no-referrer">
+          </button>
+          <div class="hero-rider-body">
+            <div class="hero-rider-greeting" data-lang="en">Hi,</div>
+            <div class="hero-rider-greeting" data-lang="cz">Ahoj,</div>
+            <p data-lang="en">I'm René, a motorcyclist from Czechia. I realize that planning multi-day traveling loops takes dozens of hours. I decided to share personally ridden routes, including the practical stops that make a long day effortless.</p>
+            <p data-lang="cz">jsem René, motorkář z Česka. Vím, že plánování vícedenních okruhů zabere spoustu hodin. Rozhodl jsem se proto sdílet osobně projeté trasy včetně praktických zastávek, díky kterým je i dlouhý den pohodový.</p>
+            <p data-lang="en">Not sure whether a route suits your bike or GPS unit? Message me directly on Etsy or Facebook before buying — I answer every rider myself.</p>
+            <p data-lang="cz">Nejsi si jistý, jestli trasa sedne tvojí motorce nebo navigaci? Napiš mi před nákupem zprávu na Etsy nebo Facebooku — odpovídám osobně každému jezdci.</p>
+          </div>
+        </aside>
       </div>
       <span class="hero-photo-note" aria-hidden="true">Swiss Alps · Real ride photo</span>
-    </section>
-
-    <!-- FEATURED ROUTE + INTERACTIVE DAY 1–5 EXPLORER -->
-    <section class="section section-light" id="route">
-      <div class="wrap">
-        <div class="section-header reveal">
-          <div>
-            <p class="section-kicker">01 · <span data-lang="en">Featured GPX Pack</span><span data-lang="cz">Hlavní GPX balíček</span></p>
-            <h2 data-lang="en">5-Day Slovenian Alps &amp; Back</h2>
-            <h2 data-lang="cz">Pětidenní výlet do slovinských Alp a zpět</h2>
-            <p class="section-sub" data-lang="en">Click any day or point on the loop to preview how the five stages connect Šumava, Salzburg, the Julian Alps, Styria, and Waldviertel.</p>
-            <p class="section-sub" data-lang="cz">Klikni na libovolný den nebo bod na okruhu a podívej se, jak pět etap propojuje Šumavu, Salcbursko, Julské Alpy, Štýrsko a Waldviertel.</p>
-          </div>
-          <a class="btn btn-primary" href="https://www.etsy.com/shop/MotoRoadbook" target="_blank" rel="noopener noreferrer">
-            <span data-lang="en">Get the Pack on Etsy →</span>
-            <span data-lang="cz">Koupit balíček na Etsy →</span>
-          </a>
-        </div>
-
-        <div class="route-layout reveal">
-          <!-- Interactive Schematic Route Loop -->
-          <div class="route-map-panel">
-            <div class="map-top-meta">
-              <span data-lang="en">Schematic loop overview</span>
-              <span data-lang="cz">Schematický přehled okruhu</span>
-              <span class="mono">1 407 km · 5d</span>
-            </div>
-            <svg class="route-svg" viewBox="0 0 520 340" role="img" aria-label="Interactive 5-day loop map from Šumava to Slovenia and back">
-              <defs>
-                <pattern id="topo-grid" width="40" height="40" patternUnits="userSpaceOnUse">
-                  <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(17,25,27,0.04)" stroke-width="1"/>
-                </pattern>
-              </defs>
-              <rect x="0" y="0" width="520" height="340" fill="url(#topo-grid)" rx="6"/>
-              <!-- Subtle alpine ridge contour accents -->
-              <path d="M 40 245 Q 130 215, 220 250 T 410 225 T 500 265" fill="none" stroke="rgba(15,118,110,0.12)" stroke-width="1.2" stroke-dasharray="4 5"/>
-              <path d="M 20 190 Q 150 155, 280 185 T 490 165" fill="none" stroke="rgba(15,118,110,0.09)" stroke-width="1.2" stroke-dasharray="4 5"/>
-
-              <!-- Loop path -->
-              <path d="M 155 62 C 110 92, 96 142, 118 192 C 138 238, 178 268, 222 276 C 282 286, 336 266, 368 228 C 402 188, 396 130, 344 86 C 296 46, 206 34, 155 62 Z"
-                fill="rgba(15,118,110,0.05)" stroke="#0f766e" stroke-width="2.5" stroke-dasharray="7 5" stroke-linecap="round"/>
-
-              <!-- Country subtle labels -->
-              <text x="242" y="36" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#64748b" letter-spacing="0.08em">CZECHIA</text>
-              <text x="255" y="168" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#64748b" letter-spacing="0.08em">AUSTRIA</text>
-              <text x="282" y="314" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#64748b" letter-spacing="0.08em">SLOVENIA</text>
-
-              <!-- Day Nodes -->
-              <g class="map-node active" data-day="1" role="button" tabindex="0" aria-label="Day 1: Šumava to Salzburg">
-                <circle class="node-ring" cx="155" cy="62" r="16"/>
-                <text class="node-num" x="155" y="66" text-anchor="middle">01</text>
-                <text class="node-label" x="155" y="96" text-anchor="middle">Šumava</text>
-              </g>
-              <g class="map-node" data-day="2" role="button" tabindex="0" aria-label="Day 2: Salzburg to Julian Alps">
-                <circle class="node-ring" cx="118" cy="192" r="16"/>
-                <text class="node-num" x="118" y="196" text-anchor="middle">02</text>
-                <text class="node-label" x="68" y="196" text-anchor="middle">Salzburg</text>
-              </g>
-              <g class="map-node" data-day="3" role="button" tabindex="0" aria-label="Day 3: Vršič, Soča and Bohinj">
-                <circle class="node-ring" cx="222" cy="276" r="16"/>
-                <text class="node-num" x="222" y="280" text-anchor="middle">03</text>
-                <text class="node-label" x="166" y="294" text-anchor="middle">Julian Alps</text>
-              </g>
-              <g class="map-node" data-day="4" role="button" tabindex="0" aria-label="Day 4: Logar Valley and Styria">
-                <circle class="node-ring" cx="368" cy="228" r="16"/>
-                <text class="node-num" x="368" y="232" text-anchor="middle">04</text>
-                <text class="node-label" x="424" y="232" text-anchor="middle">Styria</text>
-              </g>
-              <g class="map-node" data-day="5" role="button" tabindex="0" aria-label="Day 5: Hallstatt and Waldviertel">
-                <circle class="node-ring" cx="344" cy="86" r="16"/>
-                <text class="node-num" x="344" y="90" text-anchor="middle">05</text>
-                <text class="node-label" x="408" y="90" text-anchor="middle">Waldviertel</text>
-              </g>
-            </svg>
-            <p class="map-caption">
-              <span data-lang="en">Exact GPX tracks, daily distances, campsites, and fuel stops are included in the Etsy download.</span>
-              <span data-lang="cz">Přesné GPX soubory, denní kilometry, kempy a tankování jsou součástí balíčku na Etsy.</span>
-            </p>
-          </div>
-
-          <!-- Day 1–5 Tabs + Detail -->
-          <div class="route-detail-panel">
-            <div>
-              <div class="day-tabs" role="tablist" aria-label="Route days">
-                <button type="button" class="day-tab active" role="tab" aria-selected="true" data-day="1">D1</button>
-                <button type="button" class="day-tab" role="tab" aria-selected="false" data-day="2">D2</button>
-                <button type="button" class="day-tab" role="tab" aria-selected="false" data-day="3">D3</button>
-                <button type="button" class="day-tab" role="tab" aria-selected="false" data-day="4">D4</button>
-                <button type="button" class="day-tab" role="tab" aria-selected="false" data-day="5">D5</button>
-              </div>
-              <div class="day-content" id="day-content" role="tabpanel" aria-live="polite">
-                <p class="day-eyebrow" id="day-eyebrow">Day 01 · Czechia → Austria</p>
-                <h3 class="day-title" id="day-title">Šumava to Salzburg Region</h3>
-                <p class="day-desc" id="day-desc">Leave the highway behind through rolling Bohemian Forest roads and sweep into the Salzburg region — an ideal warm-up day that puts you at the edge of the high Alpine passes before evening.</p>
-                <p class="day-highlights-label" id="day-hl-label">Key corridor &amp; highlights</p>
-                <p class="day-highlights" id="day-highlights">Šumava backroads <span class="sep">·</span> Salzburg region <span class="sep">·</span> Tested overnight stop</p>
-              </div>
-            </div>
-            <div class="day-meta-row">
-              <p class="day-surface-note">
-                <span data-lang="en">Compatible with Garmin, Kurviger, Calimoto, and standard GPX apps.</span>
-                <span data-lang="cz">Funguje v Garminu, Kurvigeru, Calimotu i běžných GPX aplikacích.</span>
-              </p>
-              <a class="text-link text-link-teal" href="blog/alps-trip-planning.html" data-lang="en">How I plan 5-day loops →</a>
-              <a class="text-link text-link-teal" href="blog/alps-trip-planning-cz.html" data-lang="cz">Jak plánuji 5denní trasy →</a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Included in download (editorial numbering, zero card clutter) -->
-        <div class="pack-strip reveal">
-          <div class="pack-head">
-            <h3>
-              <span data-lang="en">What's included in the download</span>
-              <span data-lang="cz">Co je součástí balíčku</span>
-            </h3>
-            <p class="pack-bikes">
-              <span data-lang="en">Best for touring enduros · Adventure · Sport-touring bikes</span>
-              <span data-lang="cz">Pro cestovní endura · Adventure · Sportovně cestovní motorky</span>
-            </p>
-          </div>
-          <div class="pack-grid">
-            <div class="pack-item">
-              <span class="pack-num">01</span>
-              <div>
-                <h4><span data-lang="en">GPX files for all 5 days</span><span data-lang="cz">GPX soubory pro všech 5 dní</span></h4>
-                <p><span data-lang="en">Ready to load into your motorcycle GPS or phone navigation.</span><span data-lang="cz">Připravené k přímému nahrání do navigace nebo mobilu.</span></p>
-              </div>
-            </div>
-            <div class="pack-item">
-              <span class="pack-num">02</span>
-              <div>
-                <h4><span data-lang="en">Tested campsites</span><span data-lang="cz">Ověřené kempy po cestě</span></h4>
-                <p><span data-lang="en">Chosen for practical bike parking, clean facilities, and dinner nearby.</span><span data-lang="cz">Vybrané podle bezpečného parkování, sprch i jídla v dosahu.</span></p>
-              </div>
-            </div>
-            <div class="pack-item">
-              <span class="pack-num">03</span>
-              <div>
-                <h4><span data-lang="en">Fuel stops along the route</span><span data-lang="cz">Tankování na trase</span></h4>
-                <p><span data-lang="en">Primary and backup stations so mountain stretches stay stress-free.</span><span data-lang="cz">Hlavní i záložní pumpy, aby horské úseky byly bez stresu.</span></p>
-              </div>
-            </div>
-            <div class="pack-item">
-              <span class="pack-num">04</span>
-              <div>
-                <h4><span data-lang="en">Restaurants &amp; cafés</span><span data-lang="cz">Restaurace a kavárny</span></h4>
-                <p><span data-lang="en">Real lunch stops and quiet coffee breaks worth pulling over for.</span><span data-lang="cz">Skutečné zastávky na oběd i klidnou kávu po cestě.</span></p>
-              </div>
-            </div>
-            <div class="pack-item">
-              <span class="pack-num">05</span>
-              <div>
-                <h4><span data-lang="en">Viewpoints &amp; POIs</span><span data-lang="cz">Vyhlídky a zajímavá místa</span></h4>
-                <p><span data-lang="en">Photo pull-outs, alpine lakes, and memorable pass summits.</span><span data-lang="cz">Vyhlídky, alpská jezera a nejhezčí vrcholy průsmyků.</span></p>
-              </div>
-            </div>
-            <div class="pack-item">
-              <span class="pack-num">06</span>
-              <div>
-                <h4><span data-lang="en">Detailed PDF guide</span><span data-lang="cz">Přehledný PDF průvodce</span></h4>
-                <p><span data-lang="en">Practical rider notes, highlights, and day-by-day orientation.</span><span data-lang="cz">Praktické poznámky z jízdy a přehled každé denní etapy.</span></p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- FULL-BLEED PHOTO DIVIDER BAND -->
-    <section class="divider-band" aria-label="Rider philosophy">
-      <img src="images/Grossglockner.jpeg" alt="Loaded black touring motorcycle parked above a green Alpine valley with low clouds" loading="lazy" referrerpolicy="no-referrer">
-      <div class="divider-scrim" aria-hidden="true"></div>
-      <div class="wrap divider-inner reveal">
-        <p class="divider-meta">
-          <span data-lang="en">Every photograph on this page comes from my own trips across Austria, Slovenia, Italy, and Switzerland — zero stock imagery.</span>
-          <span data-lang="cz">Každá fotka na tomto webu pochází z mých vlastních cest po Rakousku, Slovinsku, Itálii a Švýcarsku — žádné snímky z fotobanky.</span>
-        </p>
-      </div>
     </section>
 
     <!-- ASYMMETRIC ALPINE PHOTO GALLERY -->
@@ -1395,7 +1272,7 @@
       <div class="wrap">
         <div class="section-header reveal">
           <div>
-            <p class="section-kicker">02 · <span data-lang="en">From the Road</span><span data-lang="cz">Z reálných cest</span></p>
+            <p class="section-kicker">01 · <span data-lang="en">From the Road</span><span data-lang="cz">Z reálných cest</span></p>
             <h2 data-lang="en">Real Passes, Zero Stock Photos</h2>
             <h2 data-lang="cz">Skutečné průsmyky, žádné fotobanky</h2>
             <p class="section-sub" data-lang="en">Select any photo to open the full-screen viewer with keyboard and arrow navigation.</p>
@@ -1474,42 +1351,15 @@
       </div>
     </section>
 
-    <!-- ABOUT RENÉ (DARK CONTRAST BAND) -->
-    <section class="section section-dark" id="about">
-      <div class="wrap">
-        <div class="about-grid reveal">
-          <button type="button" class="about-media" data-index="7" aria-label="View full size photo of René in the Alps">
-            <img src="images/rider.jpg" alt="René sitting on his motorcycle with snow-capped Alpine peaks behind him" loading="lazy" referrerpolicy="no-referrer">
-          </button>
-          <div class="about-body">
-            <p class="section-kicker">03 · <span data-lang="en">About MotoRoadbook</span><span data-lang="cz">Proč MotoRoadbook</span></p>
-            <h2 data-lang="en">Built by a Rider, Not an Algorithm</h2>
-            <h2 data-lang="cz">Od motorkáře pro motorkáře</h2>
-            <p data-lang="en">I'm René, a motorcyclist from Czechia. Planning multi-day Alpine loops takes dozens of hours — so I decided to share only routes I have actually ridden myself, including the practical stops that make a long day effortless.</p>
-            <p data-lang="cz">Jsem René, motorkář z Česka. Plánování vícedenních alpských okruhů zabere spoustu hodin — proto sdílím jen trasy, které jsem opravdu sám projel, včetně praktických zastávek, které z dlouhého dne udělají pohodu.</p>
-            <p data-lang="en">Not sure whether a route suits your bike or GPS unit? Message me directly on Etsy or Facebook before buying — I answer every rider myself.</p>
-            <p data-lang="cz">Nejsi si jistý, jestli trasa sedne tvojí motorce nebo navigaci? Napiš mi před nákupem zprávu na Etsy nebo Facebooku — odpovídám osobně každému jezdci.</p>
-            <div class="about-specs">
-              <span>Garmin</span>
-              <span>·</span>
-              <span>Kurviger</span>
-              <span>·</span>
-              <span>Calimoto</span>
-              <span>·</span>
-              <span>GPX + PDF</span>
-            </div>
-            <div class="about-links">
-              <a class="btn btn-primary" href="https://www.etsy.com/shop/MotoRoadbook" target="_blank" rel="noopener noreferrer">
-                <span data-lang="en">Message on Etsy →</span>
-                <span data-lang="cz">Napsat na Etsy →</span>
-              </a>
-              <a class="text-link text-link-light" href="https://www.facebook.com/motoroadbook.2026" target="_blank" rel="noopener noreferrer">
-                <span data-lang="en">Follow on Facebook</span>
-                <span data-lang="cz">Sledovat na Facebooku</span>
-              </a>
-            </div>
-          </div>
-        </div>
+    <!-- FULL-BLEED PHOTO DIVIDER BAND -->
+    <section class="divider-band" aria-label="Rider photography note">
+      <img src="images/Grossglockner.jpeg" alt="Loaded black touring motorcycle parked above a green Alpine valley with low clouds" loading="lazy" referrerpolicy="no-referrer">
+      <div class="divider-scrim" aria-hidden="true"></div>
+      <div class="wrap divider-inner reveal">
+        <p class="divider-meta">
+          <span data-lang="en">Every photograph on this page comes from my own trips across Austria, Slovenia, Italy, and Switzerland — zero stock imagery.</span>
+          <span data-lang="cz">Každá fotka na tomto webu pochází z mých vlastních cest po Rakousku, Slovinsku, Itálii a Švýcarsku — žádné snímky z fotobanky.</span>
+        </p>
       </div>
     </section>
 
@@ -1518,7 +1368,7 @@
       <div class="wrap">
         <div class="section-header reveal">
           <div>
-            <p class="section-kicker">04 · <span data-lang="en">Journal &amp; Guides</span><span data-lang="cz">Moto blog</span></p>
+            <p class="section-kicker">02 · <span data-lang="en">Journal &amp; Guides</span><span data-lang="cz">Moto blog</span></p>
             <h2 data-lang="en">Practical Alpine Planning Notes</h2>
             <h2 data-lang="cz">Praktické zkušenosti z cest po Alpách</h2>
           </div>
@@ -1558,7 +1408,6 @@
       <div class="footer-inner">
         <a class="brand" href="#top"><img class="brand-logo" src="images/logo.jpg" alt="" aria-hidden="true" referrerpolicy="no-referrer">Moto<span>Roadbook</span></a>
         <div class="footer-links">
-          <a href="#route"><span data-lang="en">Route</span><span data-lang="cz">Trasa</span></a>
           <a href="#gallery"><span data-lang="en">Gallery</span><span data-lang="cz">Galerie</span></a>
           <a href="blog/index.html">Blog</a>
           <a href="https://www.etsy.com/shop/MotoRoadbook" target="_blank" rel="noopener noreferrer">Etsy Shop</a>
@@ -1585,91 +1434,7 @@
   <script>
     (function () {
       let currentLang = 'en';
-      let activeDay = 1;
       let lbIndex = 0;
-
-      const ROUTE_DAYS = {
-        1: {
-          en: {
-            eyebrow: 'Day 01 · Czechia → Austria',
-            title: 'Šumava to Salzburg Region',
-            desc: 'Leave the highway behind through rolling Bohemian Forest roads and sweep into the Salzburg region — an ideal warm-up day that puts you right at the foot of the Alpine passes before evening.',
-            hlLabel: 'Key corridor & highlights',
-            highlights: ['Šumava backroads', 'Salzburg region', 'Tested overnight stop']
-          },
-          cz: {
-            eyebrow: 'Den 01 · Česko → Rakousko',
-            title: 'Ze Šumavy do Salcburska',
-            desc: 'Opustíš dálnice přes klidné šumavské silnice a plynule se přesuneš do Salcburska — ideální rozjezdový den, který tě před večerem dovede přímo na práh velkých alpských průsmyků.',
-            hlLabel: 'Hlavní úsek a zajímavosti',
-            highlights: ['Šumavské silnice', 'Salcbursko', 'Ověřené přespání']
-          }
-        },
-        2: {
-          en: {
-            eyebrow: 'Day 02 · Austria → Slovenia',
-            title: 'High Austrian Passes into Slovenia',
-            desc: 'A classic Alpine crossing linking flowing mountain passes on the way south toward Slovenia — big elevation changes, sweeping hairpins, and carefully placed fuel stops.',
-            hlLabel: 'Key corridor & highlights',
-            highlights: ['Obertauern', 'Katschberg', 'Border approach to Julian Alps']
-          },
-          cz: {
-            eyebrow: 'Den 02 · Rakousko → Slovinsko',
-            title: 'Přes rakouské průsmyky do Slovinska',
-            desc: 'Klasický alpský přejezd spojující plynulé horské průsmyky směrem na jih do Slovinska — výrazné převýšení, krásné vracečky a předem ověřené zastávky na tankování.',
-            hlLabel: 'Hlavní úsek a zajímavosti',
-            highlights: ['Obertauern', 'Katschberg', 'Příjezd k Julským Alpám']
-          }
-        },
-        3: {
-          en: {
-            eyebrow: 'Day 03 · Slovenia (Julian Alps)',
-            title: 'Vršič Pass, Soča River & Lake Bohinj',
-            desc: 'The signature riding heart of the loop. Cobblestone switchbacks over Vršič, emerald water in the Soča valley, and calm evening views beside Lake Bohinj.',
-            hlLabel: 'Key corridor & highlights',
-            highlights: ['Vršič Pass', 'Turquoise Soča River', 'Lake Bohinj']
-          },
-          cz: {
-            eyebrow: 'Den 03 · Slovinsko (Julské Alpy)',
-            title: 'Průsmyk Vršič, řeka Soča a Bohinjské jezero',
-            desc: 'Hlavní vrchol celého okruhu. Dlážděné vracečky přes Vršič, tyrkysová voda v údolí Soči a klidný večer u Bohinjského jezera.',
-            hlLabel: 'Hlavní úsek a zajímavosti',
-            highlights: ['Vršič Pass', 'Tyrkysová řeka Soča', 'Bohinjské jezero']
-          }
-        },
-        4: {
-          en: {
-            eyebrow: 'Day 04 · Slovenia → Austria',
-            title: 'Logar Valley & Styrian Mountain Roads',
-            desc: 'Trade crowds for glacial valley serenity in Logar Valley before turning north into Styria, where quiet mountain tarmac climbs over Sölkpass.',
-            hlLabel: 'Key corridor & highlights',
-            highlights: ['Logar Valley', 'Styria', 'Sölkpass']
-          },
-          cz: {
-            eyebrow: 'Den 04 · Slovinsko → Rakousko',
-            title: 'Logarská dolina a štýrské průsmyky',
-            desc: 'Klidné ledovcové údolí Logarské doliny bez velkého provozu a poté přesun na sever do Štýrska přes malebný Sölkpass.',
-            hlLabel: 'Hlavní úsek a zajímavosti',
-            highlights: ['Logarská dolina', 'Štýrsko', 'Sölkpass']
-          }
-        },
-        5: {
-          en: {
-            eyebrow: 'Day 05 · Austria → Czechia',
-            title: 'Hallstatt & Scenic Return via Waldviertel',
-            desc: 'Finish strong instead of taking the motorway straight home. Pass iconic lakeside scenery at Hallstatt, then unwind along fast, wooded curves through Waldviertel.',
-            hlLabel: 'Key corridor & highlights',
-            highlights: ['Hallstatt', 'Waldviertel', 'Return to Czechia']
-          },
-          cz: {
-            eyebrow: 'Den 05 · Rakousko → Česko',
-            title: 'Hallstatt a návrat přes Waldviertel',
-            desc: 'Místo nudné dálnice domů ještě poctivé finále. Scenerie u Hallstattu a pak plynulé zatáčky lesnatým Waldviertlem zpět do Česka.',
-            hlLabel: 'Hlavní úsek a zajímavosti',
-            highlights: ['Hallstatt', 'Waldviertel', 'Návrat do Česka']
-          }
-        }
-      };
 
       const GALLERY_ITEMS = [
         {
@@ -1714,38 +1479,6 @@
         }
       ];
 
-      function renderDay(day, animate) {
-        activeDay = day;
-        const data = ROUTE_DAYS[day][currentLang];
-        const content = document.getElementById('day-content');
-        const apply = () => {
-          document.getElementById('day-eyebrow').textContent = data.eyebrow;
-          document.getElementById('day-title').textContent = data.title;
-          document.getElementById('day-desc').textContent = data.desc;
-          document.getElementById('day-hl-label').textContent = data.hlLabel;
-          document.getElementById('day-highlights').innerHTML = data.highlights
-            .map((h) => h)
-            .join(' <span class="sep" aria-hidden="true">·</span> ');
-          content.classList.remove('switching');
-        };
-
-        document.querySelectorAll('.day-tab').forEach((btn) => {
-          const isMatch = Number(btn.dataset.day) === day;
-          btn.classList.toggle('active', isMatch);
-          btn.setAttribute('aria-selected', String(isMatch));
-        });
-        document.querySelectorAll('.map-node').forEach((node) => {
-          node.classList.toggle('active', Number(node.dataset.day) === day);
-        });
-
-        if (animate) {
-          content.classList.add('switching');
-          window.setTimeout(apply, 130);
-        } else {
-          apply();
-        }
-      }
-
       function setLang(lang) {
         currentLang = lang === 'cz' ? 'cz' : 'en';
         const isCz = currentLang === 'cz';
@@ -1755,7 +1488,6 @@
         document.getElementById('btn-cz').classList.toggle('active', isCz);
         document.getElementById('btn-en').setAttribute('aria-pressed', String(!isCz));
         document.getElementById('btn-cz').setAttribute('aria-pressed', String(isCz));
-        renderDay(activeDay, false);
         if (lightbox.classList.contains('open')) {
           updateLightbox();
         }
@@ -1785,20 +1517,6 @@
       // Language buttons
       document.getElementById('btn-en').addEventListener('click', () => setLang('en'));
       document.getElementById('btn-cz').addEventListener('click', () => setLang('cz'));
-
-      // Day tabs & map nodes
-      document.querySelectorAll('.day-tab').forEach((btn) => {
-        btn.addEventListener('click', () => renderDay(Number(btn.dataset.day), true));
-      });
-      document.querySelectorAll('.map-node').forEach((node) => {
-        node.addEventListener('click', () => renderDay(Number(node.dataset.day), true));
-        node.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            renderDay(Number(node.dataset.day), true);
-          }
-        });
-      });
 
       // Lightbox
       const lightbox = document.getElementById('lightbox');
@@ -1864,8 +1582,6 @@
         }, { threshold: 0.12 });
         document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
       }
-
-      renderDay(1, false);
     })();
   </script>
 </body>

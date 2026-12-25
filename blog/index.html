@@ -87,13 +87,17 @@
     -webkit-font-smoothing: antialiased;
   }
   .wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 28px; }
-  [data-lang="cz"] { display: none; }
-  body.cz [data-lang="en"] { display: none; }
+  body:not(.cz) [data-lang="cz"],
+  body:not(.cz) a.btn[data-lang="cz"],
+  body.cz [data-lang="en"],
+  body.cz a[data-lang="en"],
+  body.cz a.btn[data-lang="en"],
+  body.cz span[data-lang="en"] { display: none; }
   body.cz [data-lang="cz"] { display: block; }
   body.cz span[data-lang="cz"], body.cz a[data-lang="cz"] { display: inline; }
   body.cz a.btn[data-lang="cz"] { display: inline-flex; }
-  span[data-lang="en"], a[data-lang="en"] { display: inline; }
-  a.btn[data-lang="en"] { display: inline-flex; }
+  body:not(.cz) span[data-lang="en"], body:not(.cz) a[data-lang="en"] { display: inline; }
+  body:not(.cz) a.btn[data-lang="en"] { display: inline-flex; }
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
   header {
