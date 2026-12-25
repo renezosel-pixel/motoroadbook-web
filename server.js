@@ -12,6 +12,7 @@ const HOST = '0.0.0.0';
 app.disable('x-powered-by');
 
 app.use('/images', express.static(path.join(__dirname, 'images')));
+app.use('/assets', express.static(path.join(__dirname, 'public', 'assets')));
 app.use('/blog', express.static(path.join(__dirname, 'blog'), { index: 'index.html', redirect: true }));
 
 app.get('/favicon.ico', (_req, res) => {
