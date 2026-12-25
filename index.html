@@ -378,6 +378,8 @@
     align-items: center;
   }
   .hero-rider {
+    max-width: 440px;
+    justify-self: end;
     background: rgba(14, 20, 22, 0.72);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
@@ -388,7 +390,7 @@
   .hero-rider-photo {
     display: block;
     width: 100%;
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 1 / 1;
     border: none;
     padding: 0;
     background: #142225;
@@ -399,7 +401,7 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center 42%;
+    object-position: center 32%;
     transition: transform 320ms var(--ease-out);
   }
   .hero-rider-photo:hover img { transform: scale(1.03); }
@@ -1115,7 +1117,7 @@
       grid-template-columns: 1fr;
     }
     .hero-content { gap: 36px; }
-    .hero-rider { max-width: 560px; }
+    .hero-rider { max-width: 480px; justify-self: start; }
     .pack-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -1252,7 +1254,7 @@
 
         <aside class="hero-rider" aria-label="About René">
           <button type="button" class="hero-rider-photo" data-index="7" aria-label="View full size photo of René in the Alps">
-            <img src="images/rider.jpg" alt="René sitting on his motorcycle with snow-capped Alpine peaks behind him" referrerpolicy="no-referrer">
+            <img src="images/me.jpg" alt="René sitting on his loaded black Yamaha motorcycle with a snow-capped Alpine peak behind him" referrerpolicy="no-referrer">
           </button>
           <div class="hero-rider-body">
             <div class="hero-rider-greeting" data-lang="en">Hi,</div>
@@ -1473,9 +1475,9 @@
           cz: 'Horské počasí — proč se vyplatí mít záložní trasu'
         },
         {
-          src: 'images/rider.jpg',
-          en: 'René in the Alps — every route ridden personally',
-          cz: 'René v Alpách — každá trasa osobně projetá'
+          src: 'images/me.jpg',
+          en: 'René on his Yamaha in the Alps — every route ridden personally',
+          cz: 'René na své Yamaze v Alpách — každá trasa osobně projetá'
         }
       ];
 
